@@ -5,7 +5,7 @@
 > **与 BiliNote 的本质区别**：bilibili-mcp 只负责**拆解素材**（元数据/章节/字幕/转写/评论），**总结由 AI 自己完成**；BiliNote 是 GUI 应用内置 LLM 总结（已于 2026-11-18 弃用，旧 SOP 见归档）。
 > **实测样例**：2026-11-18，《项目越写越乱？先改目录结构 | 整洁架构》（BV1VEWY6kEto），全链路跑通（元数据 ✓ 章节 ✓ 转写 ✓ 评论 ✓）。
 > **读者**：AI（照做）与人类（理解原理）。前提：本机已安装配置完毕（Node 22 / 凭证 / ASR / Clash fake-ip-filter 均已就绪，见 §0 现状）。
-> **2026-11-19**：本工作流已封装为用户级 skill `~/.workbuddy/skills/bilibili-summarizer/`（含 MCP 裸调脚本），AI 会话可直接触发；本文档作为其详细参考同步维护。
+> **2026-11-19 建立 / 2026-11-30 更新**：本工作流已封装为用户级 skill `bilibili-summarizer`，经 magpie 托管后路径为 `~/.workbuddy/skills/magpie-skills/.skills/bilibili-summarizer/`（真实落点 `~/.config/magpie/skill-router/5fba1bf4bd82/.skills/bilibili-summarizer/`）；旧路径 `~/.workbuddy/skills/bilibili-summarizer/` 已失效。该 skill 已扩展为 **B 站 + 抖音双平台**，抖音分支详见同目录 `references/douyin-sop.md`；本文档仅作 B 站分支的详细参考同步维护。
 
 ---
 
