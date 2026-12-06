@@ -13,10 +13,9 @@ desktop.ini
 *~
 
 # Obsidian local state and cache
-.obsidian/workspace*.json
-.obsidian/plugins/github-contributions/
-.obsidian/cache/
-.obsidian/trash/
+# 整个 .obsidian/ 不入库：插件主体代码、主题、个人配置(data.json)、本地状态
+# 如需跨设备同步插件设置，改为只忽略 .obsidian/plugins/*/data.json
+.obsidian/
 
 # Dependency/build/cache folders
 node_modules/
