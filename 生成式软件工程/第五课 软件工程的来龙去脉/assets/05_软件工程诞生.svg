@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" font-family="Inter,'Microsoft YaHei','PingFang SC',sans-serif">
+  <rect width="960" height="470" fill="#F8FAFC"/>
+  <text x="40" y="42" font-size="21" font-weight="700" fill="#0F172A">软件危机与软件工程的诞生（1960s–1972）</text>
+  <text x="40" y="68" font-size="13" fill="#475569">课堂讲述整理（30:54–49:28）：从大量失败与巨额教训中长出的一门学科</text>
+
+  <!-- crisis box -->
+  <rect x="40" y="96" width="270" height="250" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="60" y="126" font-size="15" font-weight="700" fill="#DC2626">软件危机（约1960年代）</text>
+  <text x="60" y="154" font-size="12.5" fill="#7F1D1D">· 硬件昂贵，占满整个房间</text>
+  <text x="60" y="176" font-size="12.5" fill="#7F1D1D">· 程序员稀缺且昂贵，工具原始</text>
+  <text x="60" y="198" font-size="12.5" fill="#7F1D1D">· 客户对软件过度遐想（1968杂志</text>
+  <text x="74" y="218" font-size="12.5" fill="#7F1D1D">已畅想个性化教学，至今未实现）</text>
+  <text x="60" y="240" font-size="12.5" fill="#7F1D1D">· 需求高度定制化，corner case 多</text>
+  <text x="60" y="262" font-size="12.5" fill="#7F1D1D">· 进度、成本、质量一起失控</text>
+  <text x="60" y="292" font-size="12.5" font-weight="700" fill="#DC2626">根源：意图—规格—实现的鸿沟</text>
+  <text x="60" y="314" font-size="12" fill="#7F1D1D">机器越强 → 需求越膨胀 → 越复杂</text>
+
+  <!-- timeline cards -->
+  <g>
+    <rect x="350" y="96" width="570" height="72" rx="10" fill="#FFFFFF" stroke="#E4ECFC" stroke-width="1.5"/>
+    <circle cx="380" cy="132" r="14" fill="#2563EB"/><text x="380" y="137" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">68</text>
+    <text x="406" y="124" font-size="14" font-weight="700" fill="#0F172A">1968 · NATO 软件工程会议</text>
+    <text x="406" y="148" font-size="12" fill="#475569">“软件工程”概念被提出（课堂提及 Hamilton 及其团队）；学科诞生的标志性时刻</text>
+
+    <rect x="350" y="180" width="570" height="72" rx="10" fill="#FFFFFF" stroke="#E4ECFC" stroke-width="1.5"/>
+    <circle cx="380" cy="216" r="14" fill="#2563EB"/><text x="380" y="221" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">69</text>
+    <text x="406" y="208" font-size="14" font-weight="700" fill="#0F172A">1969 · 阿波罗登月软件</text>
+    <text x="406" y="232" font-size="12" fill="#475569">防御性编程：假设“绝不会发生的事也会发生”；警报之下靠优先级与恢复机制保住关键下降控制任务</text>
+
+    <rect x="350" y="264" width="570" height="72" rx="10" fill="#FFFFFF" stroke="#E4ECFC" stroke-width="1.5"/>
+    <circle cx="380" cy="300" r="14" fill="#2563EB"/><text x="380" y="305" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">70</text>
+    <text x="406" y="292" font-size="14" font-weight="700" fill="#0F172A">1970 · Royce 论文（瀑布模型的“原始出处”）</text>
+    <text x="406" y="316" font-size="12" fill="#475569">Managing the Development of Large Software Systems —— 原文其实在批判瀑布、主张 do it twice</text>
+
+    <rect x="350" y="348" width="570" height="72" rx="10" fill="#FFFFFF" stroke="#E4ECFC" stroke-width="1.5"/>
+    <circle cx="380" cy="384" r="14" fill="#2563EB"/><text x="380" y="389" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">72</text>
+    <text x="406" y="376" font-size="14" font-weight="700" fill="#0F172A">1972 · Dijkstra 图灵奖演讲《The Humble Programmer》</text>
+    <text x="406" y="400" font-size="12" fill="#475569">nicely factored solutions（良好分解）；保守力量来自教育机构与舍不得重写旧程序的用户</text>
+  </g>
+
+  <text x="40" y="448" font-size="12" fill="#475569">IEEE 定义：对软件的开发、运行与维护采取系统化、规范化、可量化的工程方法 —— 告别个人英雄主义，靠纪律与 checklist 降低失败概率。</text>
+</svg>

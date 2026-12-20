@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family="Inter,'Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <marker id="aB" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2563EB"/></marker>
+    <marker id="aG" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#059669"/></marker>
+  </defs>
+  <rect width="960" height="560" fill="#F8FAFC"/>
+  <text x="40" y="42" font-size="21" font-weight="700" fill="#0F172A">数据分布工程：Scaling Law 的飞轮</text>
+  <text x="40" y="68" font-size="13" fill="#475569">课堂观点整理（10:09–16:46），含讲者个人推测，非官方结论</text>
+
+  <!-- flywheel -->
+  <circle cx="250" cy="310" r="150" fill="none" stroke="#E4ECFC" stroke-width="2"/>
+  <path d="M 320 190 A 150 150 0 0 1 395 280" fill="none" stroke="#2563EB" stroke-width="2.5" marker-end="url(#aB)"/>
+  <path d="M 395 345 A 150 150 0 0 1 320 430" fill="none" stroke="#2563EB" stroke-width="2.5" marker-end="url(#aB)"/>
+  <path d="M 180 430 A 150 150 0 0 1 105 345" fill="none" stroke="#2563EB" stroke-width="2.5" marker-end="url(#aB)"/>
+  <path d="M 105 280 A 150 150 0 0 1 180 190" fill="none" stroke="#2563EB" stroke-width="2.5" marker-end="url(#aB)"/>
+  <text x="250" y="302" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">数据分布工程</text>
+  <text x="250" y="326" font-size="13" fill="#475569" text-anchor="middle">飞轮：有钱就能无限 scale</text>
+
+  <rect x="165" y="130" width="170" height="52" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="250" y="152" font-size="13.5" font-weight="700" fill="#2563EB" text-anchor="middle">① 强基座模型</text>
+  <text x="250" y="172" font-size="11.5" fill="#475569" text-anchor="middle">语言 + 数学 + 代码</text>
+
+  <rect x="330" y="284" width="180" height="52" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="420" y="306" font-size="13.5" font-weight="700" fill="#2563EB" text-anchor="middle">② 注入新领域数据</text>
+  <text x="420" y="326" font-size="11.5" fill="#475569" text-anchor="middle">预训练 + 强化学习反馈</text>
+
+  <rect x="165" y="440" width="170" height="52" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="250" y="462" font-size="13.5" font-weight="700" fill="#2563EB" text-anchor="middle">③ 全任务泛化提升</text>
+  <text x="250" y="482" font-size="11.5" fill="#475569" text-anchor="middle">如 GPT-6 的空间推理</text>
+
+  <rect x="20" y="284" width="180" height="52" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="110" y="306" font-size="13.5" font-weight="700" fill="#2563EB" text-anchor="middle">④ RSI 闭环</text>
+  <text x="110" y="326" font-size="11.5" fill="#475569" text-anchor="middle">AI 自动发现下一个领域</text>
+
+  <!-- right panel -->
+  <rect x="540" y="110" width="380" height="230" rx="10" fill="#FFFFFF" stroke="#E4ECFC" stroke-width="1.5"/>
+  <text x="560" y="140" font-size="15" font-weight="700" fill="#0F172A">学习顺序：人与模型正好相反</text>
+  <text x="560" y="172" font-size="13" font-weight="700" fill="#475569">人类</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="560" y="184" width="76" height="30" rx="6" fill="#F1F5FD"/><text x="598" y="204" fill="#0F172A">世界模型</text>
+    <rect x="652" y="184" width="60" height="30" rx="6" fill="#F1F5FD"/><text x="682" y="204" fill="#0F172A">语言</text>
+    <rect x="728" y="184" width="60" height="30" rx="6" fill="#F1F5FD"/><text x="758" y="204" fill="#0F172A">数学</text>
+    <rect x="804" y="184" width="96" height="30" rx="6" fill="#F1F5FD"/><text x="852" y="204" fill="#0F172A">研究品味</text>
+  </g>
+  <line x1="638" y1="199" x2="648" y2="199" stroke="#475569" stroke-width="2" marker-end="url(#aB)"/>
+  <line x1="714" y1="199" x2="724" y2="199" stroke="#475569" stroke-width="2" marker-end="url(#aB)"/>
+  <line x1="790" y1="199" x2="800" y2="199" stroke="#475569" stroke-width="2" marker-end="url(#aB)"/>
+  <text x="560" y="248" font-size="13" font-weight="700" fill="#475569">大模型</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="560" y="260" width="60" height="30" rx="6" fill="#EFF6FF"/><text x="590" y="280" fill="#2563EB">语言</text>
+    <rect x="636" y="260" width="60" height="30" rx="6" fill="#EFF6FF"/><text x="666" y="280" fill="#2563EB">数学</text>
+    <rect x="712" y="260" width="88" height="30" rx="6" fill="#EFF6FF"/><text x="756" y="280" fill="#2563EB">多模态/空间</text>
+    <rect x="816" y="260" width="84" height="30" rx="6" fill="#EFF6FF"/><text x="858" y="280" fill="#2563EB">新领域…</text>
+  </g>
+  <line x1="622" y1="275" x2="632" y2="275" stroke="#2563EB" stroke-width="2" marker-end="url(#aB)"/>
+  <line x1="698" y1="275" x2="708" y2="275" stroke="#2563EB" stroke-width="2" marker-end="url(#aB)"/>
+  <line x1="802" y1="275" x2="812" y2="275" stroke="#2563EB" stroke-width="2" marker-end="url(#aB)"/>
+  <text x="560" y="322" font-size="12" fill="#059669">讲者推测：基座越强，新增一个领域所需数据反而越少</text>
+
+  <rect x="540" y="360" width="380" height="132" rx="10" fill="#ECFDF5" stroke="#059669"/>
+  <text x="560" y="390" font-size="14" font-weight="700" fill="#059669">飞轮成立的工程前提</text>
+  <text x="560" y="416" font-size="12.5" fill="#065F46">· 训练不崩掉，训练与推理参数一致（训推一致）</text>
+  <text x="560" y="438" font-size="12.5" fill="#065F46">· 决定何时、按什么比例注入什么数据</text>
+  <text x="560" y="460" font-size="12.5" fill="#065F46">· 架构与算法次要，数据 ×10、×100 即可持续提升</text>
+  <text x="560" y="482" font-size="12.5" fill="#065F46">· 新建实验室（数十亿美元）≈ 模型能力上一个台阶</text>
+
+  <text x="40" y="536" font-size="12" fill="#475569">注：RSI = 递归自我改进闭环（recursive self-improvement）；讲者认为传统论文发表体系可能因此被颠覆。</text>
+</svg>

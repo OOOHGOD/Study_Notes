@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" font-family="Inter,'Microsoft YaHei','PingFang SC',sans-serif">
+  <rect width="960" height="440" fill="#F8FAFC"/>
+  <text x="40" y="42" font-size="21" font-weight="700" fill="#0F172A">AI 发展时间线：从寒冬到加速度</text>
+  <text x="40" y="68" font-size="13" fill="#475569">依据课堂口述整理（03:24–06:21）；转写中的型号名按上下文还原，个别年份为约数</text>
+
+  <line x1="50" y1="235" x2="915" y2="235" stroke="#2563EB" stroke-width="3"/>
+
+  <!-- above milestones -->
+  <g text-anchor="middle">
+    <circle cx="80" cy="235" r="6" fill="#2563EB"/>
+    <text x="80" y="140" font-size="14" font-weight="700" fill="#0F172A">1956</text>
+    <text x="80" y="160" font-size="12" fill="#475569">AI 概念诞生</text>
+    <text x="80" y="178" font-size="12" fill="#475569">感知与规划机器</text>
+    <line x1="80" y1="188" x2="80" y2="229" stroke="#E4ECFC" stroke-width="1.5"/>
+
+    <circle cx="252" cy="235" r="6" fill="#2563EB"/>
+    <text x="252" y="140" font-size="14" font-weight="700" fill="#0F172A">1997</text>
+    <text x="252" y="160" font-size="12" fill="#475569">搜索算法首次击败</text>
+    <text x="252" y="178" font-size="12" fill="#475569">人类世界冠军</text>
+    <line x1="252" y1="188" x2="252" y2="229" stroke="#E4ECFC" stroke-width="1.5"/>
+
+    <circle cx="424" cy="235" r="6" fill="#2563EB"/>
+    <text x="424" y="140" font-size="14" font-weight="700" fill="#0F172A">2017</text>
+    <text x="424" y="160" font-size="12" fill="#475569">词向量 / Transformer</text>
+    <text x="424" y="178" font-size="12" fill="#475569">BERT 等技术涌现</text>
+    <line x1="424" y1="188" x2="424" y2="229" stroke="#E4ECFC" stroke-width="1.5"/>
+
+    <circle cx="596" cy="235" r="6" fill="#2563EB"/>
+    <text x="596" y="140" font-size="14" font-weight="700" fill="#0F172A">2022</text>
+    <text x="596" y="160" font-size="12" fill="#475569">大模型走向大众</text>
+    <text x="596" y="178" font-size="12" fill="#475569">“为什么要那么大”有了答案</text>
+    <line x1="596" y1="188" x2="596" y2="229" stroke="#E4ECFC" stroke-width="1.5"/>
+
+    <circle cx="768" cy="235" r="6" fill="#2563EB"/>
+    <text x="768" y="140" font-size="14" font-weight="700" fill="#0F172A">2024.9</text>
+    <text x="768" y="160" font-size="12" fill="#475569">推理（思维链）模型</text>
+    <text x="768" y="178" font-size="12" fill="#475569">首次发布（OpenAI o1）</text>
+    <line x1="768" y1="188" x2="768" y2="229" stroke="#E4ECFC" stroke-width="1.5"/>
+  </g>
+
+  <!-- below milestones -->
+  <g text-anchor="middle">
+    <circle cx="166" cy="235" r="6" fill="#475569"/>
+    <line x1="166" y1="241" x2="166" y2="282" stroke="#E4ECFC" stroke-width="1.5"/>
+    <text x="166" y="302" font-size="14" font-weight="700" fill="#0F172A">1970s–90s</text>
+    <text x="166" y="322" font-size="12" fill="#475569">人工智能寒冬</text>
+
+    <circle cx="338" cy="235" r="6" fill="#475569"/>
+    <line x1="338" y1="241" x2="338" y2="282" stroke="#E4ECFC" stroke-width="1.5"/>
+    <text x="338" y="302" font-size="14" font-weight="700" fill="#0F172A">2012</text>
+    <text x="338" y="322" font-size="12" fill="#475569">AlexNet 转折点</text>
+    <text x="338" y="340" font-size="12" fill="#475569">发展速度始料未及</text>
+
+    <circle cx="510" cy="235" r="6" fill="#475569"/>
+    <line x1="510" y1="241" x2="510" y2="282" stroke="#E4ECFC" stroke-width="1.5"/>
+    <text x="510" y="302" font-size="14" font-weight="700" fill="#0F172A">2020</text>
+    <text x="510" y="322" font-size="12" fill="#475569">GPT-3：超大参数</text>
+    <text x="510" y="340" font-size="12" fill="#475569">当时众人不解其意义</text>
+
+    <circle cx="682" cy="235" r="6" fill="#475569"/>
+    <line x1="682" y1="241" x2="682" y2="282" stroke="#E4ECFC" stroke-width="1.5"/>
+    <text x="682" y="302" font-size="14" font-weight="700" fill="#0F172A">2023–24</text>
+    <text x="682" y="322" font-size="12" fill="#475569">多模态：看图、语音</text>
+    <text x="682" y="340" font-size="12" fill="#475569">视频生成普及</text>
+
+    <circle cx="870" cy="235" r="6" fill="#059669"/>
+    <line x1="870" y1="241" x2="870" y2="282" stroke="#E4ECFC" stroke-width="1.5"/>
+    <text x="870" y="302" font-size="14" font-weight="700" fill="#059669">2025–26</text>
+    <text x="870" y="322" font-size="12" fill="#475569">开源推理模型（DeepSeek）</text>
+    <text x="870" y="340" font-size="12" fill="#475569">实时决策模型 / GPT-6</text>
+  </g>
+
+  <rect x="390" y="374" width="530" height="34" rx="8" fill="#ECFDF5" stroke="#059669"/>
+  <text x="655" y="396" font-size="13" font-weight="700" fill="#059669" text-anchor="middle">讲者观点：近十年的进化速度远超预期，就业市场挑战与机遇并存</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" font-family="Inter,'Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <marker id="aB" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2563EB"/></marker>
+    <marker id="aR" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#DC2626"/></marker>
+    <marker id="aG" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#059669"/></marker>
+  </defs>
+  <rect width="960" height="600" fill="#F8FAFC"/>
+  <text x="40" y="42" font-size="21" font-weight="700" fill="#0F172A">瀑布模型：教科书里的“反派” vs Royce 原文</text>
+  <text x="40" y="68" font-size="13" fill="#475569">课堂讲述整理（50:12–59:36）—— 被误读最严重的软件工程论文</text>
+
+  <!-- left: naive waterfall -->
+  <text x="60" y="106" font-size="15" font-weight="700" fill="#DC2626">教科书版：单向瀑布（Royce 认为很容易失败）</text>
+  <g font-size="13" text-anchor="middle">
+    <rect x="60" y="124" width="180" height="44" rx="8" fill="#FFFFFF" stroke="#E4ECFC" stroke-width="1.5"/><text x="150" y="151" fill="#0F172A">需求分析</text>
+    <rect x="90" y="184" width="180" height="44" rx="8" fill="#FFFFFF" stroke="#E4ECFC" stroke-width="1.5"/><text x="180" y="211" fill="#0F172A">设计（文档先行）</text>
+    <rect x="120" y="244" width="180" height="44" rx="8" fill="#FFFFFF" stroke="#E4ECFC" stroke-width="1.5"/><text x="210" y="271" fill="#0F172A">编码</text>
+    <rect x="150" y="304" width="180" height="44" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/><text x="240" y="331" fill="#DC2626" font-weight="700">测试：第一个物理事件</text>
+    <rect x="180" y="364" width="180" height="44" rx="8" fill="#FFFFFF" stroke="#E4ECFC" stroke-width="1.5"/><text x="270" y="391" fill="#0F172A">上线运维</text>
+  </g>
+  <line x1="150" y1="168" x2="176" y2="180" stroke="#2563EB" stroke-width="2" marker-end="url(#aB)"/>
+  <line x1="180" y1="228" x2="206" y2="240" stroke="#2563EB" stroke-width="2" marker-end="url(#aB)"/>
+  <line x1="210" y1="288" x2="236" y2="300" stroke="#2563EB" stroke-width="2" marker-end="url(#aB)"/>
+  <line x1="240" y1="348" x2="266" y2="360" stroke="#2563EB" stroke-width="2" marker-end="url(#aB)"/>
+  <path d="M 330 326 C 420 326 420 146 246 146" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#aR)"/>
+  <text x="392" y="228" font-size="12.5" font-weight="700" fill="#DC2626" text-anchor="middle">缺陷越晚发现</text>
+  <text x="392" y="248" font-size="12.5" font-weight="700" fill="#DC2626" text-anchor="middle">返工代价越大</text>
+  <text x="392" y="268" font-size="12" fill="#7F1D1D" text-anchor="middle">= 超期 / 超支的源头</text>
+  <text x="60" y="436" font-size="12" fill="#475569">测试之前的一切产物都“不能运行”，文档没有正确性保证，</text>
+  <text x="60" y="456" font-size="12" fill="#475569">代码改了文档不改 → 意图/规格/实现悄悄漂移。</text>
+
+  <!-- right: Royce original -->
+  <text x="520" y="106" font-size="15" font-weight="700" fill="#059669">Royce 原文的真实主张</text>
+  <g font-size="13">
+    <rect x="520" y="124" width="400" height="66" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+    <text x="540" y="150" font-weight="700" fill="#059669">① 设计先行，文档做两遍（do it twice）</text>
+    <text x="540" y="174" font-size="12" fill="#065F46">第一遍暴露问题，第二遍才接近可信</text>
+
+    <rect x="520" y="202" width="400" height="66" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+    <text x="540" y="228" font-weight="700" fill="#059669">② 先做先导原型（preliminary pilot program）</text>
+    <text x="540" y="252" font-size="12" fill="#065F46">不完备但能体现系统功能，迭代成本极低 —— 这就是 MVP！</text>
+
+    <rect x="520" y="280" width="400" height="66" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+    <text x="540" y="306" font-weight="700" fill="#059669">③ 把发现问题的时间点提前</text>
+    <text x="540" y="330" font-size="12" fill="#065F46">风险终会在测试处爆炸，补救的本质是提前预演、尽早验证</text>
+
+    <rect x="520" y="358" width="400" height="66" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+    <text x="540" y="384" font-weight="700" fill="#059669">④ 每个阶段之间允许回退迭代</text>
+    <text x="540" y="408" font-size="12" fill="#065F46">相邻阶段反馈修正，而非一条道走到黑</text>
+  </g>
+
+  <rect x="60" y="486" width="860" height="76" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="80" y="514" font-size="14" font-weight="700" fill="#2563EB">映射到今天：do it twice → MVP；do it infinitely many times → 敏捷开发；先定测试用例 → TDD</text>
+  <text x="80" y="540" font-size="12.5" fill="#1E40AF">第一版哪怕只是各模块自报家门串起来的 hello world，也是好产品 —— 让关键假设尽早遇到证据。经典与今天的实践互为映射。</text>
+</svg>

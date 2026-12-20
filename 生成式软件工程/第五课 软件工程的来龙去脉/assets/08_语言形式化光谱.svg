@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family="Inter,'Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <linearGradient id="spec" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FCA5A5"/><stop offset="0.5" stop-color="#93C5FD"/><stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+    <marker id="aB" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2563EB"/></marker>
+  </defs>
+  <rect width="960" height="560" fill="#F8FAFC"/>
+  <text x="40" y="42" font-size="21" font-weight="700" fill="#0F172A">软件工程的方法史 = 在“语言形式化光谱”上不断造中间语言</text>
+  <text x="40" y="68" font-size="13" fill="#475569">课堂讲述整理（01:15:27–01:36:08）：每种工具都在给某个阶段增加确定性语义，减少歧义与返工</text>
+
+  <rect x="60" y="100" width="840" height="18" rx="9" fill="url(#spec)"/>
+  <text x="60" y="142" font-size="13" font-weight="700" fill="#DC2626">自然语言：直连大脑潜空间，天然对不齐</text>
+  <text x="900" y="142" font-size="13" font-weight="700" fill="#059669" text-anchor="end">形式语言：语义绝对确定（如数学从公理构造）</text>
+
+  <g font-size="12.5">
+    <rect x="60" y="170" width="196" height="150" rx="10" fill="#FFFFFF" stroke="#E4ECFC" stroke-width="1.5"/>
+    <text x="78" y="198" font-size="14" font-weight="700" fill="#0F172A">Checklist / 决策表</text>
+    <text x="78" y="224" fill="#475569">半形式：逐条打勾打叉</text>
+    <text x="78" y="246" fill="#475569">“是否与客户沟通过？”</text>
+    <text x="78" y="268" fill="#475569">大幅降低意图不符的概率</text>
+    <text x="78" y="290" fill="#475569">文档两两对照审查防漂移</text>
+
+    <rect x="276" y="170" width="196" height="150" rx="10" fill="#FFFFFF" stroke="#E4ECFC" stroke-width="1.5"/>
+    <text x="294" y="198" font-size="14" font-weight="700" fill="#0F172A">需求追踪矩阵</text>
+    <text x="294" y="224" fill="#475569">Traceability：需求↔设计↔</text>
+    <text x="294" y="246" fill="#475569">代码逐项互相对应</text>
+    <text x="294" y="268" fill="#475569">显式维护数据依赖图</text>
+    <text x="294" y="290" fill="#475569">交叉检验 → 质量信心↑</text>
+
+    <rect x="492" y="170" width="196" height="150" rx="10" fill="#FFFFFF" stroke="#E4ECFC" stroke-width="1.5"/>
+    <text x="510" y="198" font-size="14" font-weight="700" fill="#0F172A">UML / 契约式编程</text>
+    <text x="510" y="224" fill="#475569">类图/顺序图语义确定</text>
+    <text x="510" y="246" fill="#475569">Eiffel：require / do / ensure</text>
+    <text x="510" y="268" fill="#475569">前置条件 → 后置条件</text>
+    <text x="510" y="290" fill="#475569">先写契约再写实现</text>
+
+    <rect x="708" y="170" width="192" height="150" rx="10" fill="#FFFFFF" stroke="#E4ECFC" stroke-width="1.5"/>
+    <text x="726" y="198" font-size="14" font-weight="700" fill="#0F172A">性质测试 / 形式化验证</text>
+    <text x="726" y="224" fill="#475569">QuickCheck：描述性质，</text>
+    <text x="726" y="246" fill="#475569">工具生成输入找反例</text>
+    <text x="726" y="268" fill="#475569">梦想：证明不了就不让编译</text>
+    <text x="726" y="290" fill="#475569">Dafny 等工具延续此路线</text>
+  </g>
+
+  <rect x="60" y="346" width="840" height="88" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="80" y="374" font-size="14" font-weight="700" fill="#DC2626">UML 的野心与落幕（讲者观点）</text>
+  <text x="80" y="398" font-size="12.5" fill="#7F1D1D">796 页规范只回答一个问题：哪些意图必须定死语义，哪些留白。它假设自然语言与形式语言需要层层中间语言来对齐；</text>
+  <text x="80" y="420" font-size="12.5" fill="#7F1D1D">而 LLM 让自然语言 suddenly 可以和任何语言对齐 —— 中间语言的历史使命式微，但其设计的第一性原理仍在指导我们。</text>
+
+  <rect x="60" y="452" width="840" height="76" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="80" y="480" font-size="14" font-weight="700" fill="#059669">AI 时代剩下的唯一鸿沟</text>
+  <text x="80" y="504" font-size="12.5" fill="#065F46">自然语言对不齐的问题解决了，checklist 没人检查的问题也解决了 —— 只剩“我有没有想清楚、说清楚”。</text>
+  <text x="80" y="522" font-size="12.5" fill="#065F46">讲者预测：10–15 年内，性质写进代码即可自动证明，通不过证明 = 编译失败。</text>
+</svg>

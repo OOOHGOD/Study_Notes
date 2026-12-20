@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="Inter,'Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <marker id="aB" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2563EB"/></marker>
+  </defs>
+  <rect width="960" height="540" fill="#F8FAFC"/>
+  <text x="40" y="42" font-size="21" font-weight="700" fill="#0F172A">案例：实验室设备的抽象接口（Lab Mate）</text>
+  <text x="40" y="68" font-size="13" fill="#475569">课堂演示整理（20:21–29:27）—— 经典软件工程智慧 + AI 生成，设计与实现彻底解耦</text>
+
+  <!-- layers -->
+  <rect x="40" y="96" width="520" height="72" rx="10" fill="#FFFFFF" stroke="#E4ECFC" stroke-width="1.5"/>
+  <text x="300" y="126" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">上层应用：自助服务（Self-service）</text>
+  <text x="300" y="150" font-size="12" fill="#475569" text-anchor="middle">扫码 → 自动扫描上传 / 语音输入 → 直接打标签</text>
+
+  <line x1="300" y1="168" x2="300" y2="192" stroke="#2563EB" stroke-width="2.5" marker-end="url(#aB)"/>
+
+  <rect x="40" y="196" width="520" height="72" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="300" y="226" font-size="15" font-weight="700" fill="#059669" text-anchor="middle">干净的抽象接口层（nicely factored）</text>
+  <text x="300" y="250" font-size="12.5" fill="#065F46" text-anchor="middle">scan(朝向, 单/双面, DPI)　·　print(image)</text>
+
+  <line x1="300" y1="268" x2="300" y2="292" stroke="#2563EB" stroke-width="2.5" marker-end="url(#aB)"/>
+
+  <rect x="40" y="296" width="520" height="72" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="300" y="326" font-size="15" font-weight="700" fill="#2563EB" text-anchor="middle">AI 适配层：只要“可验收的结果”</text>
+  <text x="300" y="350" font-size="12" fill="#1E40AF" text-anchor="middle">自动试打印参数（第15次…）· 改用通用 PCL 驱动 · 逆向蓝牙协议</text>
+
+  <line x1="300" y1="368" x2="300" y2="392" stroke="#2563EB" stroke-width="2.5" marker-end="url(#aB)"/>
+
+  <g text-anchor="middle" font-size="13">
+    <rect x="40" y="396" width="160" height="60" rx="10" fill="#FFFFFF" stroke="#E4ECFC" stroke-width="1.5"/>
+    <text x="120" y="422" font-weight="700" fill="#0F172A">标签打印机</text>
+    <text x="120" y="442" font-size="11.5" fill="#475569">非标热转印设备</text>
+    <rect x="220" y="396" width="160" height="60" rx="10" fill="#FFFFFF" stroke="#E4ECFC" stroke-width="1.5"/>
+    <text x="300" y="422" font-weight="700" fill="#0F172A">扫描仪</text>
+    <text x="300" y="442" font-size="11.5" fill="#475569">佳能</text>
+    <rect x="400" y="396" width="160" height="60" rx="10" fill="#FFFFFF" stroke="#E4ECFC" stroke-width="1.5"/>
+    <text x="480" y="422" font-weight="700" fill="#0F172A">电子墨水屏</text>
+    <text x="480" y="442" font-size="11.5" fill="#475569">解包 APK 逆向协议</text>
+  </g>
+
+  <!-- right comparison -->
+  <rect x="600" y="96" width="320" height="170" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="620" y="126" font-size="14.5" font-weight="700" fill="#DC2626">传统模式（pre-AI）</text>
+  <text x="620" y="152" font-size="12.5" fill="#7F1D1D">· 每台设备配厂商软件，体验差</text>
+  <text x="620" y="174" font-size="12.5" fill="#7F1D1D">· 驱动要跨 Windows / Mac 平台</text>
+  <text x="620" y="196" font-size="12.5" fill="#7F1D1D">· 软件开发成本高，养一条产业链</text>
+  <text x="620" y="218" font-size="12.5" fill="#7F1D1D">· 通用化产品，无法按个人习惯定制</text>
+  <text x="620" y="248" font-size="12" fill="#DC2626">讲者判断：这类软件公司将被 AI 颠覆</text>
+
+  <rect x="600" y="286" width="320" height="170" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="620" y="316" font-size="14.5" font-weight="700" fill="#059669">AI 模式</text>
+  <text x="620" y="342" font-size="12.5" fill="#065F46">· 一句话需求 → AI 一轮轮自动迭代</text>
+  <text x="620" y="364" font-size="12.5" fill="#065F46">· 人只验收结果，不监管过程</text>
+  <text x="620" y="386" font-size="12.5" fill="#065F46">· 接摄像头后可全自动闭环调参</text>
+  <text x="620" y="408" font-size="12.5" fill="#065F46">· 完全定制化：以我最舒适的方式</text>
+  <text x="620" y="438" font-size="12" fill="#059669">生产软件 / 智能的成本变得极低</text>
+
+  <text x="40" y="506" font-size="12" fill="#475569">类比：操作系统把设备抽象为 read / write / ioctl；这里进一步抽象为更好用的领域接口。豆包手机同理：App → 供 Agent 调用的 API。</text>
+</svg>

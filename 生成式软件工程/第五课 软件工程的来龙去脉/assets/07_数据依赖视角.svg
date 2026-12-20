@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" font-family="Inter,'Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <marker id="aB" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#2563EB"/></marker>
+    <marker id="aR" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#DC2626"/></marker>
+    <marker id="aG" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#059669"/></marker>
+  </defs>
+  <rect width="960" height="520" fill="#F8FAFC"/>
+  <text x="40" y="42" font-size="21" font-weight="700" fill="#0F172A">讲者的第一性原理视角：瀑布 = 数据依赖图</text>
+  <text x="40" y="68" font-size="13" fill="#475569">课堂讲述整理（01:09:16–01:14:25）—— 把每个阶段（和人）看成程序，产物之间构成有向无环图</text>
+
+  <!-- DAG left -->
+  <text x="60" y="106" font-size="14.5" font-weight="700" fill="#0F172A">变更成本高的原因：依赖会传递</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="60" y="126" width="90" height="36" rx="8" fill="#EFF6FF" stroke="#2563EB"/><text x="105" y="149" fill="#2563EB">需求点 A</text>
+    <rect x="180" y="126" width="90" height="36" rx="8" fill="#EFF6FF" stroke="#2563EB"/><text x="225" y="149" fill="#2563EB">需求点 B</text>
+    <rect x="300" y="126" width="90" height="36" rx="8" fill="#EFF6FF" stroke="#2563EB"/><text x="345" y="149" fill="#2563EB">需求点 C</text>
+
+    <rect x="90" y="206" width="90" height="36" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/><text x="135" y="229" fill="#DC2626" font-weight="700">设计 D1 ✗</text>
+    <rect x="240" y="206" width="90" height="36" rx="8" fill="#FFFFFF" stroke="#E4ECFC" stroke-width="1.5"/><text x="285" y="229" fill="#0F172A">设计 D2</text>
+
+    <rect x="60" y="286" width="90" height="36" rx="8" fill="#FFFFFF" stroke="#E4ECFC" stroke-width="1.5"/><text x="105" y="309" fill="#0F172A">代码 M1</text>
+    <rect x="180" y="286" width="90" height="36" rx="8" fill="#FFFFFF" stroke="#E4ECFC" stroke-width="1.5"/><text x="225" y="309" fill="#0F172A">代码 M2</text>
+    <rect x="300" y="286" width="90" height="36" rx="8" fill="#FFFFFF" stroke="#E4ECFC" stroke-width="1.5"/><text x="345" y="309" fill="#0F172A">代码 M3</text>
+
+    <rect x="180" y="366" width="90" height="36" rx="8" fill="#FEF2F2" stroke="#DC2626"/><text x="225" y="389" fill="#DC2626">测试失败</text>
+  </g>
+  <g stroke="#2563EB" stroke-width="1.8">
+    <line x1="105" y1="162" x2="130" y2="202" marker-end="url(#aB)"/>
+    <line x1="225" y1="162" x2="145" y2="202" marker-end="url(#aB)"/>
+    <line x1="225" y1="162" x2="280" y2="202" marker-end="url(#aB)"/>
+    <line x1="345" y1="162" x2="292" y2="202" marker-end="url(#aB)"/>
+    <line x1="135" y1="242" x2="108" y2="282" marker-end="url(#aB)"/>
+    <line x1="135" y1="242" x2="220" y2="282" marker-end="url(#aB)"/>
+    <line x1="285" y1="242" x2="340" y2="282" marker-end="url(#aB)"/>
+    <line x1="105" y1="322" x2="210" y2="362" marker-end="url(#aB)"/>
+    <line x1="225" y1="322" x2="225" y2="362" marker-end="url(#aB)"/>
+    <line x1="345" y1="322" x2="240" y2="362" marker-end="url(#aB)"/>
+  </g>
+  <path d="M 176 384 C 60 384 40 224 84 224" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#aR)"/>
+  <text x="60" y="446" font-size="12.5" fill="#DC2626">测试失败 → 追溯到上游设计错误 →</text>
+  <text x="60" y="466" font-size="12.5" fill="#DC2626">所有依赖它的产物全部作废，成本爆炸。</text>
+
+  <!-- right: BFS vs DFS -->
+  <rect x="470" y="96" width="450" height="180" rx="10" fill="#FFFFFF" stroke="#E4ECFC" stroke-width="1.5"/>
+  <text x="490" y="126" font-size="14.5" font-weight="700" fill="#0F172A">对策：把依赖图割小，别一次生成大量依赖</text>
+  <text x="490" y="156" font-size="13" font-weight="700" fill="#DC2626">✗ 深度优先一条道走到黑</text>
+  <text x="490" y="178" font-size="12" fill="#475569">先把一个功能从需求做到底，错误发现太晚</text>
+  <text x="490" y="210" font-size="13" font-weight="700" fill="#059669">✓ 广度优先：先走通最重要的依赖链（MVP）</text>
+  <text x="490" y="232" font-size="12" fill="#475569">第一层各模块最小串通 → 验证关键假设 →</text>
+  <text x="490" y="252" font-size="12" fill="#475569">再逐层向右扩展 = 敏捷开发的迭代</text>
+
+  <rect x="470" y="296" width="450" height="170" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="490" y="326" font-size="14.5" font-weight="700" fill="#059669">阶段与鸿沟的对应</text>
+  <g font-size="12.5" fill="#065F46">
+    <text x="490" y="356">需求阶段 → 把 Intent 确定下来</text>
+    <text x="490" y="380">设计阶段 → 把 Specification 基本确定</text>
+    <text x="490" y="404">编码 / 测试 → 落成 Implementation</text>
+  </g>
+  <line x1="820" y1="348" x2="820" y2="404" stroke="#059669" stroke-width="2" marker-end="url(#aG)"/>
+  <text x="836" y="380" font-size="12" fill="#059669">越早反馈</text>
+  <text x="836" y="398" font-size="12" fill="#059669">gap 越小</text>
+  <text x="490" y="440" font-size="12" fill="#065F46">每个人的理解可以不同（讲者用 OS/编译的依赖概念自洽解释），这正是个性化学习的价值。</text>
+</svg>
