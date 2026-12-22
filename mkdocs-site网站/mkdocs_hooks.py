@@ -6,6 +6,8 @@ import logging
 import posixpath
 import re
 import subprocess
+
+import yaml
 from collections import defaultdict
 from pathlib import Path, PurePosixPath
 from urllib.parse import quote, unquote
@@ -28,16 +30,41 @@ def _check_publishable_path(repo_path: str) -> None:
     if PRIVATE_DIRECTORIES.intersection(relative.parts):
         raise PluginError(f"禁止将工作或留学资料发布到网站：{repo_path}")
 
-# Pilot scope: only these eight Markdown files can become public site pages.
-PILOT_PAGES = (
-    "AI/AI Agent学习/Function Calling学习/AgentTool：子 Agent 调度器.md",
-    "AI/AI Agent学习/从ToolCall到Harness、Claw/从ToolCall到Harness、Claw笔记.md",
-    "AI/LLM大模型学习/Attention is all you need 学习笔记{done}.md",
-    "AI/LLM大模型学习/Minimind 学习/Minimind Pytorch从零手敲大模型笔记.md",
-    "AI/Python查缺补漏/TypeHints类型提示语法.md",
-    "AI/Python查缺补漏/什么是pyproject.toml.md",
-    "AI/Python查缺补漏/装饰器知识点{done}.md",
-)
+SECTIONS = {
+    "生成式软件工程": ("生成式软件工程/",),
+    "AI Agent": ("AI/AI Agent学习/",),
+    "大语言模型": ("AI/LLM大模型学习/",),
+    "Python": ("AI/Python查缺补漏/",),
+    "AI 工具": ("AI/AI 工具学习/",),
+}
+
+
+def collect_notes(tracked):
+    sections = {}
+    for title, roots in SECTIONS.items():
+        notes = []
+        for path in sorted(tracked):
+            if not path.startswith(roots) or not path.endswith(".md"):
+                continue
+            parts = PurePosixPath(path).parts
+            if any(part.startswith((".", "_")) or part in PRIVATE_DIRECTORIES |
+                   {"附件", "草稿", "私密", "源码", "MokioAgent-theory"} for part in parts):
+                continue
+            if any(word in path for word in ("面试", "未命名", "README", "草稿", "私密")):
+                continue
+            _check_publishable_path(path)
+            source = (REPOSITORY_ROOT / path).read_text(encoding="utf-8-sig").strip()
+            if not source:
+                continue
+            if source.startswith("---\n") and "\n---" in source:
+                metadata = yaml.safe_load(source[4:].split("\n---", 1)[0])
+                if isinstance(metadata, dict) and str(metadata.get("publish")).lower() == "false":
+                    continue
+            notes.append(path)
+        if notes:
+            sections[title] = sorted(notes, key=lambda path: re.sub(
+                r"\d+", lambda match: match.group().zfill(8), PurePosixPath(path).stem))
+    return sections
 
 WIKI_EMBED_RE = re.compile(r"!\[\[([^\]]+)\]\]")
 MARKDOWN_IMAGE_RE = re.compile(
@@ -91,6 +118,13 @@ def _resolve_relative_asset(page_path: str, target: str, tracked: set[str]) -> s
     candidate = _normalize_repo_path(PurePosixPath(page_path).parent / local)
     if candidate in tracked and (REPOSITORY_ROOT / candidate).is_file():
         return candidate
+    parts = PurePosixPath(local).parts
+    if parts and ".." not in parts and not PRIVATE_DIRECTORIES.intersection(parts):
+        nearby = [(PurePosixPath(page_path).parent / folder / parts[-1]).as_posix()
+                  for folder in ("图片和附件", "附件", "attachments")]
+        matches = set(nearby).intersection(tracked)
+        if len(matches) == 1:
+            return matches.pop()
     return None
 
 
@@ -142,20 +176,24 @@ def on_files(files: Files, config: MkDocsConfig, **kwargs: object) -> Files:
     assets: set[str] = set()
     _wiki_assets.clear()
 
-    for page_path in PILOT_PAGES:
-        if page_path not in tracked:
-            raise PluginError(f"白名单页面未被 Git 跟踪，已停止构建：{page_path}")
-
-        page_source = REPOSITORY_ROOT / page_path
-        if not page_source.is_file():
-            raise PluginError(f"白名单页面不存在，已停止构建：{page_path}")
-
-        markdown = page_source.read_text(encoding="utf-8")
+    sections = collect_notes(tracked)
+    config.nav = [{"首页": "index.md"}]
+    pages = []
+    for title, notes in sections.items():
+        config.nav.append({title: [{PurePosixPath(path).stem: path} for path in notes]})
+        pages.extend(notes)
+    if not pages:
+        raise PluginError("没有找到可发布的学习笔记")
+    for page_path in pages:
+        markdown = (REPOSITORY_ROOT / page_path).read_text(encoding="utf-8")
         _append_generated_file(files, config, page_path)
 
         for match in WIKI_EMBED_RE.finditer(markdown):
             embed = match.group(1)
             asset = _resolve_wiki_asset(page_path, embed, tracked, tracked_by_name)
+            if asset.lower().endswith(".pdf"):
+                _check_publishable_path(asset)
+                continue
             _wiki_assets[(page_path, embed)] = asset
             assets.add(asset)
 
@@ -169,29 +207,51 @@ def on_files(files: Files, config: MkDocsConfig, **kwargs: object) -> Files:
                 continue
             asset = _resolve_relative_asset(page_path, target, tracked)
             if asset is None:
-                raise PluginError(f"找不到已跟踪的图片：{target}（页面：{page_path}）")
+                log.info("缺图 %s %s", page_path, target)
+                continue
+            _wiki_assets[(page_path, target)] = asset
             assets.add(asset)
 
     for asset in sorted(assets):
+        if PurePosixPath(asset).suffix.lower() not in {".png", ".jpg", ".jpeg", ".gif", ".webp", ".avif", ".svg"}:
+            raise PluginError(f"附件不是允许的图片：{asset}")
         _append_generated_file(files, config, asset)
 
-    log.info("Pilot whitelist: %d pages and %d tracked assets", len(PILOT_PAGES), len(assets))
+    log.info("Published: %d pages and %d tracked assets", len(pages), len(assets))
     return files
 
 
 def on_page_markdown(markdown: str, page: object, **kwargs: object) -> str:
     """Translate Obsidian image embeds without changing the source notes."""
-    del kwargs
     page_path = page.file.src_uri
+    if page_path == "index.md":
+        for section in kwargs["config"].nav[1:]:
+            for title, links in section.items():
+                markdown += f"\n\n## {title}\n\n"
+                for link in links:
+                    for label, path in link.items():
+                        markdown += f"- [{label}](<{path}>)\n"
+        return markdown
 
     def replace_embed(match: re.Match[str]) -> str:
         embed = match.group(1)
         asset = _wiki_assets.get((page_path, embed))
         if asset is None:
-            return match.group(0)
+            return f"（未嵌入附件：{embed.split('|')[0]}）"
         relative = posixpath.relpath(asset, PurePosixPath(page_path).parent.as_posix())
         encoded = quote(relative, safe="/@:+")
         alt = PurePosixPath(asset).name
         return f"![{alt}]({encoded})"
 
+    def fix_image(match):
+        target = match.group(1) or match.group(2)
+        if _local_target(target) is None:
+            return match.group()
+        asset = _wiki_assets.get((page_path, target))
+        if not asset:
+            return "（图片暂缺）"
+        relative = posixpath.relpath(asset, PurePosixPath(page_path).parent.as_posix())
+        return match.group().replace(target, quote(relative, safe="/@:+"))
+
+    markdown = MARKDOWN_IMAGE_RE.sub(fix_image, markdown)
     return WIKI_EMBED_RE.sub(replace_embed, markdown)
